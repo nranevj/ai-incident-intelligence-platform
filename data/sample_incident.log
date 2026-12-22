@@ -1,0 +1,15 @@
+2026-12-18 10:00:01 INFO [sync-engine] Event received. event_id=EVT-1001
+2026-12-18 10:00:02 INFO [sync-engine] Starting synchronization.
+2026-12-18 10:00:03 INFO [database] Database connection established.
+2026-12-18 10:00:04 INFO [database] Record retrieved successfully.
+2026-12-18 10:00:05 INFO [external-api] Sending synchronization request.
+2026-12-18 10:00:06 WARN [external-api] HTTP 429 Too Many Requests.
+2026-12-18 10:00:07 INFO [retry-handler] Retry attempt 1 of 3.
+2026-12-18 10:00:08 WARN [external-api] HTTP 429 Too Many Requests.
+2026-12-18 10:00:10 INFO [retry-handler] Retry attempt 2 of 3.
+2026-12-18 10:00:11 WARN [external-api] HTTP 429 Too Many Requests.
+2026-12-18 10:00:15 INFO [retry-handler] Retry attempt 3 of 3.
+2026-12-18 10:00:16 ERROR [external-api] HTTP 429 Too Many Requests.
+2026-12-18 10:00:17 ERROR [sync-engine] Maximum retry attempts exceeded.
+2026-12-18 10:00:18 ERROR [sync-engine] Synchronization failed.
+2026-12-18 10:00:19 INFO [sync-engine] Event moved to dead letter queue.
