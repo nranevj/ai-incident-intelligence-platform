@@ -32,10 +32,10 @@ class IncidentAnalysisResponse(BaseModel):
     affected_component: str = Field(
         description="Component or service affected by the incident."
     )
-    evidence: str = Field(
-        description="Evidence or log snippets supporting the incident detection."
+    evidence: list[str] = Field(
+        description="Relevant evidence extracted from the logs"
     )
-    recommendations: str = Field(
-        description="Recommended actions to mitigate or resolve the incident."
+    recommendations: list[str] = Field(
+        description="Recommended investigation or remediation steps"
     )
     
