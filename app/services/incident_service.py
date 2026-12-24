@@ -1,6 +1,7 @@
-from openai import AsyncOpenAI
+from openai import AsyncOpenAI, APIError
 
 from app.llm.prompts import INCIDENT_ANALYSIS_SYSTEM_PROMPT
+from app.llm.exception_translator import translate_openai_exception
 from app.schemas.incident import IncidentAnalysisResponse
 
 
@@ -19,22 +20,26 @@ class IncidentAnalysisService:
         logs: str
     ) -> IncidentAnalysisResponse:
 
-        response = await self.client.responses.parse(
-            model=self.model,
-            input=[
-                {
-                    "role": "system",
-                    "content": INCIDENT_ANALYSIS_SYSTEM_PROMPT
-                },
-                {
-                    "role": "user",
-                    "content": logs
-                }
-            ],
-            text_format=IncidentAnalysisResponse,
-            max_output_tokens=1000,
-            store=False
-        )
+        try:
+            response = await self.client.responses.parse(
+                model=self.model,
+                input=[
+                    {
+                        "role": "system",
+                        "content": INCIDENT_ANALYSIS_SYSTEM_PROMPT
+                    },
+                    {
+                        "role": "user",
+                        "content": logs
+                    }
+                ],
+                text_format=IncidentAnalysisResponse,
+                max_output_tokens=1000,
+                store=False
+            )
+
+        except APIError as exc:
+            raise translate_openai_exception(exc) from exc
 
         analysis = response.output_parsed
 
