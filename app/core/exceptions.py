@@ -28,3 +28,11 @@ class LLMConfigurationError(LLMError):
 
 class LLMInvalidResponseError(LLMError):
     """The LLM returned an unusable response."""
+
+
+class LLMRefusalError(LLMInvalidResponseError):
+    """The LLM refused to process the request."""
+
+
+class LLMIncompleteResponseError(LLMInvalidResponseError):
+    """The LLM did not complete the requested response."""

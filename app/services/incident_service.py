@@ -1,7 +1,14 @@
-from openai import AsyncOpenAI, APIError
+from openai import (
+    AsyncOpenAI,
+    APIError,
+    APIResponseValidationError
+)
+from pydantic import ValidationError
 
+from app.core.exceptions import LLMInvalidResponseError
 from app.llm.prompts import INCIDENT_ANALYSIS_SYSTEM_PROMPT
 from app.llm.exception_translator import translate_openai_exception
+from app.llm.response_validator import validate_structured_response
 from app.schemas.incident import IncidentAnalysisResponse
 
 
@@ -38,15 +45,12 @@ class IncidentAnalysisService:
                 store=False
             )
 
+        except (ValidationError, APIResponseValidationError) as exc:
+            raise LLMInvalidResponseError(
+                "Unable to parse or validate the LLM response."
+            ) from exc
+
         except APIError as exc:
             raise translate_openai_exception(exc) from exc
 
-        analysis = response.output_parsed
-
-        if response.status != "completed" or analysis is None:
-            raise RuntimeError(
-                f"No usable incident analysis returned. "
-                f"Response status: {response.status}"
-            )
-
-        return analysis
+        return validate_structured_response(response)
